@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אירוע – ספירה לאחור</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Heebo:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#050914;
+      --panel:#0b1228;
+      --neon:#4fd1ff;
+      --neon2:#7cffc4;
+      --text:#e8f0ff;
+      --muted:#9fb3ff;
+      --danger:#ff6b6b;
+      --shadow:0 0 30px rgba(79,209,255,.35), inset 0 0 30px rgba(79,209,255,.15);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:var(--text);
+      font-family:'Heebo',system-ui,Arial;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, #0e1b4d 0%, transparent 60%),
+        radial-gradient(900px 500px at 80% 10%, #0a3b3b 0%, transparent 55%),
+        linear-gradient(180deg, #02040b 0%, var(--bg) 100%);
+      display:grid; place-items:center; padding:24px;
+    }
+    .wrap{max-width:980px; width:100%;}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(79,209,255,.25);
+      border-radius:20px; box-shadow:var(--shadow);
+      padding:28px 28px 32px; position:relative; overflow:hidden;
+    }
+    .glow{
+      position:absolute; inset:-40%; background:conic-gradient(from 0deg, transparent, rgba(79,209,255,.25), transparent 30%);
+      animation:spin 12s linear infinite; filter:blur(40px); pointer-events:none;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    header{display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+    h1{font-family:'Orbitron'; letter-spacing:.08em; margin:0; font-size:clamp(22px,4vw,36px)}
+    .badge{border:1px solid rgba(124,255,196,.5); color:var(--neon2); padding:6px 10px; border-radius:999px; font-family:'Orbitron'; font-size:12px}
+
+    .timer{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0}
+    .unit{
+      background:var(--panel); border:1px solid rgba(79,209,255,.35);
+      border-radius:14px; padding:18px 12px; text-align:center; position:relative;
+      box-shadow:inset 0 0 18px rgba(79,209,255,.12);
+    }
+    .num{font-family:'Orbitron'; font-size:clamp(28px,5vw,52px); color:var(--neon)}
+    .lbl{font-size:12px; color:var(--muted)}
+
+    .row{display:grid; grid-template-columns:1.2fr .8fr; gap:18px}
+    @media (max-width:720px){.row{grid-template-columns:1fr}}
+
+    .panel{
+      background:var(--panel); border:1px solid rgba(79,209,255,.25); border-radius:16px; padding:18px;
+    }
+    .panel h3{margin:0 0 10px; font-family:'Orbitron'; letter-spacing:.06em}
+    .price{
+      display:flex; align-items:center; gap:10px; margin-top:10px
+    }
+    .price input{
+      width:140px; padding:12px 14px; border-radius:10px; border:1px solid rgba(79,209,255,.4);
+      background:#060b1e; color:var(--text); font-size:18px; outline:none;
+      box-shadow:inset 0 0 12px rgba(79,209,255,.12);
+    }
+    .price .ils{font-weight:700}
+
+    .cta{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:12px
+    }
+    .btn{
+      background:linear-gradient(180deg, #1fb6ff, #2dd4bf);
+      color:#001018; border:none; padding:12px 18px; border-radius:12px; font-weight:800; cursor:pointer;
+      box-shadow:0 10px 30px rgba(79,209,255,.45);
+    }
+    .contact{
+      font-family:'Orbitron'; letter-spacing:.04em; color:var(--neon)
+    }
+    footer{margin-top:14px; color:var(--muted); font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="glow"></div>
+      <header>
+        <h1>מכירה פומבית - נעל מהירות V3</h1>
+        <span class="badge">Auction</span>
+      </header>
+
+      <section class="timer" aria-label="countdown">
+	   <div class="unit"><div id="s" class="num">—</div><div class="lbl">שניות</div></div>
+	        <div class="unit"><div id="m" class="num">—</div><div class="lbl">דקות</div></div>
+			    <div class="unit"><div id="h" class="num">—</div><div class="lbl">שעות</div></div>
+        <div class="unit"><div id="d" class="num">—</div><div class="lbl">ימים</div></div>
+     
+      </section>
+
+      <div class="row">
+        <div class="panel">
+          <h3>פרטי כניסה</h3>
+          <p>מחיר כניסה (ניתן לעריכה):</p>
+          <div class="price">
+            <input id="price" type="number" value="200" min="0" />
+            <span class="ils">₪</span>
+          </div>
+          <div class="cta">
+            <button class="btn" onclick="alert('פניות בפרטי בדיסקורד: shunshun2261')">פניות בפרטי</button>
+            <div class="contact">Discord: <strong>shunshun2261</strong></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>מועד</h3>
+          <p><strong>20/12/2025</strong> בשעה <strong>16:00</strong> (שעון ישראל)</p>
+          <footer>המחיר כניסה היסגר ב...</footer>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // יעד: 20-12-2025 16:00 שעון ישראל
+    const target = new Date('2025-12-20T16:00:00+02:00').getTime();
+    const el = id => document.getElementById(id);
+
+    function tick(){
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+      const s = Math.floor(diff/1000)%60;
+      const m = Math.floor(diff/60000)%60;
+      const h = Math.floor(diff/3600000)%24;
+      const d = Math.floor(diff/86400000);
+      el('s').textContent = String(s).padStart(2,'0');
+      el('m').textContent = String(m).padStart(2,'0');
+      el('h').textContent = String(h).padStart(2,'0');
+      el('d').textContent = d;
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
